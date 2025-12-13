@@ -6,9 +6,7 @@ import { motion, useInView } from "framer-motion"
 import {
   ArrowRight,
   Star,
-  Check,
   MessageSquare,
-  Users,
   Zap,
   Shield,
   Brain,
@@ -21,7 +19,6 @@ import {
   Plus,
   Minus,
   GraduationCap,
-  Building2,
   Menu,
   X,
 } from "lucide-react"
@@ -239,7 +236,7 @@ function HeroSection() {
           </div>
           <div className="text-center">
             <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">150+</div>
-            <div className="text-gray-600 dark:text-gray-400">Utilisateurs étudiants et enseignants  </div>
+            <div className="text-gray-600 dark:text-gray-400">Utilisateurs étudiants et enseignants </div>
           </div>
         </motion.div>
       </div>
@@ -254,40 +251,209 @@ function FeaturesSection() {
 
   const features = [
     {
-      icon: <MessageSquare className="w-8 h-8" />,
-      title: "Comparaison multi-IA en temps réel",
+      title: "Bibliothèque de Prompts",
       description:
-        "Posez une question et obtenez simultanément les réponses de GPT-4, Claude, Gemini et d'autres modèles. Identifiez les convergences et divergences pour enrichir votre analyse critique.",
+        "Créez et partagez des modèles de prompts pour vos analyses stratégiques, recherches académiques ou rapports de consulting.",
+      preview: (
+        <div className="bg-slate-800 rounded-lg p-4 space-y-2">
+          <div className="text-xs text-slate-400 mb-3 flex items-center gap-2">
+            <MessageSquare className="w-3 h-3" />
+            Bibliothèque de Prompts
+          </div>
+          <div className="bg-slate-700/50 rounded-md px-3 py-2 flex items-center gap-2 text-sm text-slate-300">
+            <span className="text-slate-500">📄</span> Analyse SWOT
+          </div>
+          <div className="bg-slate-700/50 rounded-md px-3 py-2 flex items-center gap-2 text-sm text-slate-300">
+            <span className="text-slate-500">📄</span> Synthèse de rapport
+          </div>
+          <div className="bg-emerald-600/80 rounded-md px-3 py-2 flex items-center justify-between text-sm text-white">
+            <span className="flex items-center gap-2">
+              <span>📄</span> Revue de littérature
+            </span>
+            <Sparkles className="w-4 h-4" />
+          </div>
+        </div>
+      ),
     },
     {
-      icon: <Brain className="w-8 h-8" />,
-      title: "Pensée critique augmentée",
-      description:
-        "Confrontez différentes perspectives d'IA pour développer votre esprit critique. Parfait pour analyser des concepts complexes, débattre d'idées et construire des argumentations solides.",
+      title: "Signets",
+      description: "Sauvegardez vos meilleures analyses et insights pour les retrouver et les réutiliser facilement.",
+      preview: (
+        <div className="bg-slate-800 rounded-lg p-4 space-y-2">
+          <div className="text-xs text-emerald-400 mb-3 flex items-center gap-2">
+            <Star className="w-3 h-3" />
+            Conversations Sauvegardées
+          </div>
+          <div className="bg-slate-700/50 rounded-md px-3 py-2 flex items-center gap-2 text-sm text-slate-300">
+            <span className="text-amber-400">🔖</span> Benchmark concurrentiel
+          </div>
+          <div className="bg-slate-700/50 rounded-md px-3 py-2 flex items-center gap-2 text-sm text-slate-300">
+            <span className="text-amber-400">🔖</span> Plan stratégique Q4
+          </div>
+          <div className="bg-slate-700/50 rounded-md px-3 py-2 flex items-center gap-2 text-sm text-slate-300">
+            <span className="text-amber-400">🔖</span> Notes de recherche
+          </div>
+        </div>
+      ),
     },
     {
-      icon: <Zap className="w-8 h-8" />,
-      title: "Recherche académique accélérée",
+      title: "Anonymisation",
       description:
-        "Gagnez des heures sur vos recherches de mémoire. Explorez rapidement plusieurs angles d'approche, identifiez des sources pertinentes et structurez vos idées plus efficacement.",
+        "Protégez les données sensibles de vos clients, entreprises ou participants de recherche avant analyse.",
+      preview: (
+        <div className="bg-slate-800 rounded-lg p-4">
+          <div className="text-xs text-slate-400 mb-3 flex items-center gap-2">
+            <Shield className="w-3 h-3" />
+            Protection de la Vie Privée
+          </div>
+          <div className="bg-slate-700/50 rounded-md px-3 py-2 text-sm text-slate-300 mb-3">
+            Le CA de TechCorp est de 12M€
+          </div>
+          <div className="flex justify-center mb-3">
+            <div className="w-6 h-6 border-2 border-slate-500 border-t-emerald-400 rounded-full animate-spin" />
+          </div>
+          <div className="bg-slate-700/50 rounded-md px-3 py-2 text-sm text-slate-300 flex items-center gap-1">
+            <span>Le CA de</span>
+            <span className="bg-emerald-600 px-2 py-0.5 rounded text-xs">████</span>
+            <span>est de</span>
+            <span className="bg-emerald-600 px-2 py-0.5 rounded text-xs">███</span>
+          </div>
+        </div>
+      ),
     },
     {
-      icon: <Users className="w-8 h-8" />,
-      title: "Collaboration étudiante",
+      title: "Constructeur d'Agent",
       description:
-        "Partagez vos conversations multi-IA avec vos pairs, co-construisez des connaissances et bénéficiez des découvertes de vos collègues pour vos projets de groupe.",
+        "Créez des assistants IA spécialisés : analyste financier, coach de mémoire, ou assistant de projet.",
+      preview: (
+        <div className="bg-slate-800 rounded-lg p-4">
+          <div className="text-xs text-purple-400 mb-4 flex items-center gap-2">
+            <Brain className="w-3 h-3" />
+            Constructeur d'Agent Visuel
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-col items-center">
+              <div className="w-10 h-10 bg-slate-600 rounded-lg flex items-center justify-center text-emerald-400 text-xs font-medium">
+                <div className="w-2 h-2 bg-emerald-400 rounded-full" />
+              </div>
+              <span className="text-xs text-slate-400 mt-1">Brief</span>
+            </div>
+            <div className="h-px bg-slate-600 flex-1" />
+            <div className="flex flex-col items-center">
+              <div className="w-10 h-10 bg-slate-600 rounded-lg flex items-center justify-center text-emerald-400 text-xs font-medium">
+                <div className="w-2 h-2 bg-emerald-400 rounded-full" />
+              </div>
+              <span className="text-xs text-slate-400 mt-1">LLM</span>
+            </div>
+            <div className="h-px bg-slate-600 flex-1" />
+            <div className="flex flex-col items-center">
+              <div className="w-10 h-10 bg-slate-600 rounded-lg flex items-center justify-center text-emerald-400 text-xs font-medium">
+                <div className="w-2 h-2 bg-emerald-400 rounded-full" />
+              </div>
+              <span className="text-xs text-slate-400 mt-1">Analyse</span>
+            </div>
+            <div className="h-px bg-slate-600 flex-1" />
+            <div className="flex flex-col items-center">
+              <div className="w-10 h-10 bg-slate-600 rounded-lg flex items-center justify-center text-emerald-400 text-xs font-medium">
+                <div className="w-2 h-2 bg-emerald-400 rounded-full" />
+              </div>
+              <span className="text-xs text-slate-400 mt-1">Rapport</span>
+            </div>
+          </div>
+        </div>
+      ),
     },
     {
-      icon: <Shield className="w-8 h-8" />,
-      title: "Intégrité académique garantie",
+      title: "Mémoire Persistante",
       description:
-        "Outils de citation automatique et vérification des sources pour respecter les normes académiques. Utilisez l'IA comme assistant de recherche, pas comme substitut.",
+        "L'IA retient votre contexte professionnel et académique. Plus besoin de vous répéter à chaque session.",
+      preview: (
+        <div className="bg-slate-800 rounded-lg p-4">
+          <div className="text-xs text-pink-400 mb-3 flex items-center gap-2">
+            <Brain className="w-3 h-3" />
+            Mémoire Persistante
+          </div>
+          <div className="space-y-2">
+            <div className="bg-slate-700/50 rounded-md px-3 py-2 flex items-center gap-2 text-sm text-slate-300">
+              <span className="w-2 h-2 bg-pink-400 rounded-full" />
+              Consultant en stratégie
+            </div>
+            <div className="bg-slate-700/50 rounded-md px-3 py-2 flex items-center gap-2 text-sm text-slate-300">
+              <span className="w-2 h-2 bg-pink-400 rounded-full" />
+              Projet : transformation digitale
+            </div>
+            <div className="bg-slate-700/50 rounded-md px-3 py-2 flex items-center gap-2 text-sm text-slate-300">
+              <span className="w-2 h-2 bg-pink-400 rounded-full" />
+              Secteur : retail & e-commerce
+            </div>
+          </div>
+          <div className="text-right text-xs text-slate-500 mt-2">Sauvegarde auto</div>
+        </div>
+      ),
     },
     {
-      icon: <Sparkles className="w-8 h-8" />,
-      title: "Synthèse intelligente",
+      title: "Pièces Jointes",
+      description: "Analysez vos PDF, présentations, données Excel et documents de recherche directement avec l'IA.",
+      preview: (
+        <div className="bg-slate-800 rounded-lg p-4">
+          <div className="text-xs text-slate-400 mb-3 flex items-center gap-2">
+            <Plus className="w-3 h-3" />
+            Analyse de Fichiers
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-slate-300">business_plan.pdf</span>
+              <span className="text-slate-400 text-xs">100%</span>
+            </div>
+            <div className="h-1.5 bg-slate-700 rounded-full overflow-hidden">
+              <div className="h-full bg-blue-500 w-full rounded-full" />
+            </div>
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-slate-300">financials_2024.xlsx</span>
+              <span className="text-slate-400 text-xs">100%</span>
+            </div>
+            <div className="h-1.5 bg-slate-700 rounded-full overflow-hidden">
+              <div className="h-full bg-blue-500 w-full rounded-full" />
+            </div>
+            <div className="bg-blue-600/30 border border-blue-500/50 rounded-md px-3 py-2 text-sm text-blue-300 mt-2">
+              Extraction des KPIs...
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      title: "Paramètres Personnalisés",
       description:
-        "L'IA analyse les réponses multiples et génère des synthèses structurées. Identifiez rapidement les points clés, contradictions et pistes de réflexion pour vos travaux.",
+        "Configurez le ton, la longueur et le style des réponses selon vos besoins : académique, professionnel ou créatif.",
+      preview: (
+        <div className="bg-slate-800 rounded-lg p-4">
+          <div className="text-xs text-slate-400 mb-3 flex items-center gap-2">
+            <Zap className="w-3 h-3" />
+            Préférences
+          </div>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-slate-300">Ton professionnel</span>
+              <div className="w-10 h-5 bg-emerald-500 rounded-full relative">
+                <div className="absolute right-0.5 top-0.5 w-4 h-4 bg-white rounded-full" />
+              </div>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-slate-300">Citations APA</span>
+              <div className="w-10 h-5 bg-emerald-500 rounded-full relative">
+                <div className="absolute right-0.5 top-0.5 w-4 h-4 bg-white rounded-full" />
+              </div>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-slate-300">Export PDF</span>
+              <div className="w-10 h-5 bg-emerald-500 rounded-full relative">
+                <div className="absolute right-0.5 top-0.5 w-4 h-4 bg-white rounded-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
     },
   ]
 
@@ -300,158 +466,34 @@ function FeaturesSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Votre outil académique multi-IA</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Des outils conçus pour les étudiants exigeants qui veulent exceller dans leurs mémoires, projets et recherches académiques
+          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            Des outils pensés pour les professionnels et étudiants
+          </h2>
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            Que vous soyez consultant, manager ou étudiant, optimisez vos analyses, recherches et prises de décision
+            avec une suite complète d'outils IA.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature, index) => (
             <motion.div
-              key={index}
+              key={feature.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.1 }}
+              className={index === features.length - 1 ? "md:col-span-2 lg:col-span-1 lg:col-start-2" : ""}
             >
-              <Card className="p-6 h-full hover:shadow-lg transition-shadow">
-                <div className="text-blue-600 dark:text-blue-400 mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">{feature.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400">{feature.description}</p>
+              <Card className="h-full overflow-hidden border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow">
+                <div className="p-2">{feature.preview}</div>
+                <div className="p-6 pt-4">
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{feature.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300">{feature.description}</p>
+                </div>
               </Card>
             </motion.div>
           ))}
         </div>
-      </div>
-    </section>
-  )
-}
-
-// Waitlist Section Component for Other Institutions
-function WaitlistSection() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true })
-  const [submitted, setSubmitted] = useState(false)
-  const [gdprConsent, setGdprConsent] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!gdprConsent) {
-      alert("Veuillez accepter la politique de confidentialité pour continuer.")
-      return
-    }
-    setSubmitted(true)
-  }
-
-  return (
-    <section ref={ref} className="py-20 bg-white dark:bg-gray-900">
-      <div className="max-w-4xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12"
-        >
-          <Building2 className="w-16 h-16 text-blue-600 dark:text-blue-400 mx-auto mb-6" />
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Votre établissement souhaite rejoindre la bêta ?
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Cercle GPT est actuellement en phase bêta exclusive pour les étudiants IHECS Master 2. Inscrivez votre
-            établissement sur notre liste d'attente pour être parmi les premiers à accéder à la plateforme.
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <Card className="p-8">
-            {!submitted ? (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="institutionName">Nom de l'établissement *</Label>
-                    <Input id="institutionName" placeholder="Université de..." required />
-                  </div>
-                  <div>
-                    <Label htmlFor="institutionType">Type d'établissement *</Label>
-                    <Input id="institutionType" placeholder="Université, École..." required />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="contactName">Nom du contact *</Label>
-                    <Input id="contactName" placeholder="Prénom Nom" required />
-                  </div>
-                  <div>
-                    <Label htmlFor="contactRole">Fonction *</Label>
-                    <Input id="contactRole" placeholder="Professeur, Directeur..." required />
-                  </div>
-                </div>
-
-                <div>
-                  <Label htmlFor="contactEmail">Email professionnel *</Label>
-                  <Input id="contactEmail" type="email" placeholder="contact@etablissement.edu" required />
-                </div>
-
-                <div>
-                  <Label htmlFor="studentCount">Nombre d'étudiants potentiels</Label>
-                  <Input id="studentCount" type="number" placeholder="100" />
-                </div>
-
-                <div>
-                  <Label htmlFor="message">Pourquoi Cercle GPT intéresse votre établissement ?</Label>
-                  <Textarea id="message" placeholder="Parlez-nous de vos besoins et objectifs..." rows={4} />
-                </div>
-
-                <div className="flex items-start gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                  <Checkbox
-                    id="gdpr-waitlist"
-                    checked={gdprConsent}
-                    onCheckedChange={(checked) => setGdprConsent(checked as boolean)}
-                    required
-                  />
-                  <Label htmlFor="gdpr-waitlist" className="text-sm leading-relaxed cursor-pointer">
-                    J'accepte que mes données soient collectées et traitées conformément à la{" "}
-                    <a
-                      href="https://lecercle.ai/politique-de-confidentialite/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
-                    >
-                      politique de confidentialité
-                    </a>{" "}
-                    de Cercle GPT. *
-                  </Label>
-                </div>
-
-                <Button type="submit" className="w-full" size="lg">
-                  Rejoindre la liste d'attente
-                  <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-
-                <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
-                  Nous vous contacterons dès que Cercle GPT sera disponible pour votre établissement
-                </p>
-              </form>
-            ) : (
-              <div className="text-center py-8">
-                <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Check className="w-8 h-8 text-green-600 dark:text-green-400" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                  Merci pour votre inscription !
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400">
-                  Votre établissement a été ajouté à notre liste d'attente. Nous vous contacterons très prochainement.
-                </p>
-              </div>
-            )}
-          </Card>
-        </motion.div>
       </div>
     </section>
   )
@@ -866,7 +908,6 @@ export default function CercleGPTWebsite() {
       <HeroSection />
       <FeaturesSection />
       <TestimonialsSection />
-      <WaitlistSection />
       <FAQSection />
       <ContactSection />
       <Footer />
